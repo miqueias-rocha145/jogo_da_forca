@@ -40,12 +40,14 @@ class JogoForca:
         for letra in self.palavra:
             print(letra[1],end=" ")
         print('\n')
+        print(f'Palavras já tentadas: {self.memoria}\n')
     
     def fazer_jogada(self,caracter: str):
         for i,letra in enumerate(self.palavra):
             if WordParser.normalizar(caracter) == WordParser.normalizar(letra[0]):
                 self.palavra[i][1] = letra[0]
-            
+        
+        self.memoria.append(WordParser.normalizar(caracter.upper()))
         self.qtd_rodadas -= 1
 
     def ganhou(self) -> bool:
@@ -69,11 +71,15 @@ game = JogoForca(qtd_rodadas=20)
 while True:
     game.mostrar_jogo()
     print(f'Rodada {game.qtd_rodadas}\n\n')
+
     while True:
         caracter = str(input("Tente a sorte...: "))
-
         if len(caracter) >= 2:
             print('\nApenas um caracter por vez...\n')
+            continue
+
+        if WordParser.normalizar(caracter.upper()) in game.memoria:
+            print('\nLetra já tentada, tente novamente...\n')
             continue
 
         game.fazer_jogada(caracter=caracter)
