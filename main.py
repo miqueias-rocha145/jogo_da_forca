@@ -13,52 +13,52 @@ class JogoForca:
             "livro", "caderno", "caneta", "lápis", "borracha", "régua", "mochila", "estojo", "papel", "tesoura",
             "garrafa", "copo", "prato", "talher", "colher", "garfo", "faca", "panela", "frigideira", "xícara",
             "toalha", "sabão", "escova", "pente", "espelho", "travesseiro", "cobertor", "tapete", "armário", "cabide",
-            "relógio", "quadro", "vela", "lâmpada", "ventilador", "arcondicionado", "aspirador", "balde", "vassoura", "rodo",
-            "bicicleta", "carro", "ônibus", "moto", "capacete", "chave", "carteira", "bolsa", "óculos", "guardachuva",
+            "relógio", "quadro", "vela", "lâmpada", "ventilador", "ar condicionado", "aspirador", "balde", "vassoura", "rodo",
+            "bicicleta", "carro", "ônibus", "moto", "capacete", "chave", "carteira", "bolsa", "óculos", "guarda chuva",
             "camisa", "calça", "sapato", "meia", "jaqueta", "vestido", "anel", "pulseira", "colar", "boné",
             "martelo", "parafuso", "prego", "furadeira", "alicate", "serrote", "escada", "caixa", "corda", "lanterna",
-            "controle", "bateria", "pendrive", "roteador", "caixadesom", "tablet", "drone", "console", "joystick", "alarme"
+            "controle", "bateria", "pendrive", "roteador", "caixa de som", "tablet", "drone", "console", "alarme"
             ]
-        return random.choice(palavras)
+        return palavras
     
     def escolher_palavra(self):
-        return dict.fromkeys(random.choice(self.gerar_palavras()),"_")
+        return [[word,"-" if word == " " else "_"] for word in random.choice(self.gerar_palavras())]
 
     def mostrar_jogo(self):
-        for espelho in self.palavra.values():
-            print(espelho,end=" ")
+        for letra in self.palavra:
+            print(letra[1],end=" ")
         print('\n')
 
-    def normalizar(texto):
+    def normalizar(self,texto):
         return ''.join(
             c for c in unicodedata.normalize('NFD', texto.lower())
             if unicodedata.category(c) != 'Mn'
         )
     
     def fazer_jogada(self,caracter: str):
-        for letra in self.palavra.keys():
-            if caracter.lower() == letra.lower():
-                self.palavra[letra] = letra
+        for i,letra in enumerate(self.palavra):
+            if self.normalizar(caracter) == self.normalizar(letra[0]):
+                self.palavra[i][1] = letra[0]
             
         self.qtd_rodadas -= 1
 
     def ganhou(self) -> bool:
-        palavra_origem = ''.join(self.palavra.keys())
-        palavra_espelho = ''.join(self.palavra.values())
+        palavra_origem = ''.join([letra[0] for letra in self.palavra])
+        palavra_espelho = ''.join([letra[1] for letra in self.palavra])
 
         if palavra_origem == palavra_espelho: 
-            print(f'\nParabéns...\nA palavra era: {''.join(self.palavra.keys())}')
+            print(f'\nParabéns...\nA palavra era: {''.join([letra[0] for letra in self.palavra])}')
             return True
         else: False
 
     def nao_ha_rodadas_disponiveis(self) -> bool:
         if self.qtd_rodadas == 0: 
-            print(f'\nNão foi dessa vez...\nA palavra era: {''.join(self.palavra.keys())}')
+            print(f'\nNão foi dessa vez...\nA palavra era: {''.join([letra[0] for letra in self.palavra])}')
             return True
         else: False
 
 
-game = JogoForca(qtd_rodadas=10)
+game = JogoForca(qtd_rodadas=20)
 
 while True:
     game.mostrar_jogo()
