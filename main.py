@@ -1,10 +1,22 @@
 import random
 import unicodedata
 
+
+class WordParser:
+    def __init__(self):
+        pass
+        
+    def normalizar(self,texto):
+        return ''.join(
+            c for c in unicodedata.normalize('NFD', texto.lower())
+            if unicodedata.category(c) != 'Mn'
+        )
+    
 class JogoForca:
     def __init__(self,qtd_rodadas: int):
         self.palavra = self.escolher_palavra()
         self.qtd_rodadas = qtd_rodadas
+        self.memoria = []
 
     def gerar_palavras(self):
         palavras = [
@@ -28,16 +40,10 @@ class JogoForca:
         for letra in self.palavra:
             print(letra[1],end=" ")
         print('\n')
-
-    def normalizar(self,texto):
-        return ''.join(
-            c for c in unicodedata.normalize('NFD', texto.lower())
-            if unicodedata.category(c) != 'Mn'
-        )
     
     def fazer_jogada(self,caracter: str):
         for i,letra in enumerate(self.palavra):
-            if self.normalizar(caracter) == self.normalizar(letra[0]):
+            if WordParser.normalizar(caracter) == WordParser.normalizar(letra[0]):
                 self.palavra[i][1] = letra[0]
             
         self.qtd_rodadas -= 1
