@@ -42,7 +42,11 @@ class JogoForca:
         return palavras
     
     def escolher_palavra(self):
-        return [[word,"-" if word == " " else "_"] for word in random.choice(self.gerar_palavras())]
+        return [
+            ["-" if word == " " or word == "-" else word,
+             "-" if word == " " or word == "-" else "_"] 
+            for word in random.choice(self.gerar_palavras())
+            ]
 
     def mostrar_jogo(self):
         for letra in self.palavra:
@@ -65,15 +69,17 @@ class JogoForca:
         palavra_espelho = ''.join([letra[1] for letra in self.palavra])
 
         if palavra_origem == palavra_espelho: 
-            print(f'\nParabéns...\nA palavra era: {''.join([letra[0] for letra in self.palavra])}')
+            print(f'\nParabéns...\nA palavra era: {palavra_origem}')
             return True
-        else: return False
+        else: 
+            False
 
     def nao_ha_rodadas_disponiveis(self) -> bool:
         if self.qtd_rodadas == 0: 
             print(f'\nNão foi dessa vez...\nA palavra era: {''.join([letra[0] for letra in self.palavra])}')
             return True
-        else: return False
+        else: 
+            return False
 
 
 game = JogoForca(qtd_rodadas=20)
