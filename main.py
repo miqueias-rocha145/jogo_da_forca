@@ -16,6 +16,7 @@ class JogoForca:
     def mostrar_jogo(self):
         for espelho in self.palavra.values():
             print(espelho,end=" ")
+        print('\n')
     
     def fazer_jogada(self,caracter: str):
         for letra in self.palavra.keys():
@@ -49,5 +50,5 @@ while True:
     if game.ganhou():
         break
 
-    if not game.ha_rodadas_disponiveis():
+    if game.ha_rodadas_disponiveis():
         break
