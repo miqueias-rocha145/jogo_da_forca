@@ -3,10 +3,8 @@ import unicodedata
 
 
 class WordParser:
-    def __init__(self):
-        pass
-        
-    def normalizar(self,texto):
+    @staticmethod
+    def normalizar(texto):
         return ''.join(
             c for c in unicodedata.normalize('NFD', texto.lower())
             if unicodedata.category(c) != 'Mn'
@@ -20,17 +18,27 @@ class JogoForca:
 
     def gerar_palavras(self):
         palavras = [
-            "mesa", "cadeira", "porta", "janela", "cama", "sofá", "televisão", "geladeira", "fogão", "microondas",
-            "computador", "notebook", "teclado", "mouse", "monitor", "celular", "carregador", "fone", "impressora", "câmera",
-            "livro", "caderno", "caneta", "lápis", "borracha", "régua", "mochila", "estojo", "papel", "tesoura",
-            "garrafa", "copo", "prato", "talher", "colher", "garfo", "faca", "panela", "frigideira", "xícara",
-            "toalha", "sabão", "escova", "pente", "espelho", "travesseiro", "cobertor", "tapete", "armário", "cabide",
-            "relógio", "quadro", "vela", "lâmpada", "ventilador", "ar condicionado", "aspirador", "balde", "vassoura", "rodo",
-            "bicicleta", "carro", "ônibus", "moto", "capacete", "chave", "carteira", "bolsa", "óculos", "guarda chuva",
-            "camisa", "calça", "sapato", "meia", "jaqueta", "vestido", "anel", "pulseira", "colar", "boné",
-            "martelo", "parafuso", "prego", "furadeira", "alicate", "serrote", "escada", "caixa", "corda", "lanterna",
-            "controle", "bateria", "pendrive", "roteador", "caixa de som", "tablet", "drone", "console", "alarme"
-            ]
+            "aspirador de pó", "ar condicionado", "máquina de lavar", "secadora de roupas", "forno elétrico",
+            "micro-ondas", "cafeteira elétrica", "liquidificador industrial", "processador de alimentos", "batedeira planetária",
+            "fogão cooktop", "exaustor de cozinha", "geladeira frost free", "freezer horizontal", "purificador de água",
+            "computador desktop", "estação de trabalho", "servidor de rede", "roteador wi-fi", "switch de rede",
+            "monitor ultrawide", "placa de vídeo", "memória ram", "disco rígido", "unidade ssd",
+            "teclado mecânico", "mouse gamer", "headset profissional", "microfone condensador", "webcam full hd",
+            "impressora laser", "scanner de documentos", "projetor multimídia", "quadro branco", "televisão smart",
+            "sofá retrátil", "mesa de jantar", "cadeira ergonômica", "estante de livros", "armário planejado",
+            "guarda roupa embutido", "cama box casal", "colchão ortopédico", "travesseiro viscoelástico", "cortina blackout",
+            "tapete felpudo", "luminária de teto", "abajur de mesa", "ventilador de teto", "lâmpada led inteligente",
+            "relógio de parede", "espelho decorativo", "quadro abstrato", "vaso de cerâmica", "escultura decorativa",
+            "carro esportivo", "motocicleta off road", "bicicleta elétrica", "capacete de segurança", "painel digital",
+            "volante esportivo", "câmbio automático", "freio ABS", "airbag frontal", "cinto de segurança",
+            "navio cargueiro", "avião comercial", "helicóptero tático", "submarino nuclear", "drone de vigilância",
+            "estetoscópio digital", "termômetro infravermelho", "aparelho de pressão", "seringa descartável", "máscara cirúrgica",
+            "luva de látex", "bisturi cirúrgico", "mesa cirúrgica", "monitores hospitalares", "respirador mecânico",
+            "martelo pneumático", "furadeira industrial", "serra circular", "esmerilhadeira angular", "compressor de ar",
+            "andaime metálico", "escavadeira hidráulica", "guindaste telescópico", "retroescavadeira", "betoneira elétrica",
+            "painel solar", "turbina eólica", "gerador elétrico", "bateria de lítio", "inversor de energia",
+            "satélite artificial", "estação espacial", "telescópio espacial", "radar meteorológico", "antena parabólica"
+        ]
         return palavras
     
     def escolher_palavra(self):
@@ -40,14 +48,16 @@ class JogoForca:
         for letra in self.palavra:
             print(letra[1],end=" ")
         print('\n')
-        print(f'Palavras já tentadas: {self.memoria}\n')
+
+        if self.memoria:
+            print(f'Palavras já tentadas: {self.memoria}\n')
     
     def fazer_jogada(self,caracter: str):
         for i,letra in enumerate(self.palavra):
             if WordParser.normalizar(caracter) == WordParser.normalizar(letra[0]):
                 self.palavra[i][1] = letra[0]
         
-        self.memoria.append(WordParser.normalizar(caracter.upper()))
+        self.memoria.append(WordParser.normalizar(caracter.lower()))
         self.qtd_rodadas -= 1
 
     def ganhou(self) -> bool:
@@ -57,13 +67,13 @@ class JogoForca:
         if palavra_origem == palavra_espelho: 
             print(f'\nParabéns...\nA palavra era: {''.join([letra[0] for letra in self.palavra])}')
             return True
-        else: False
+        else: return False
 
     def nao_ha_rodadas_disponiveis(self) -> bool:
         if self.qtd_rodadas == 0: 
             print(f'\nNão foi dessa vez...\nA palavra era: {''.join([letra[0] for letra in self.palavra])}')
             return True
-        else: False
+        else: return False
 
 
 game = JogoForca(qtd_rodadas=20)
@@ -74,12 +84,15 @@ while True:
 
     while True:
         caracter = str(input("Tente a sorte...: "))
+
         if len(caracter) >= 2:
             print('\nApenas um caracter por vez...\n')
+            game.mostrar_jogo()
             continue
 
-        if WordParser.normalizar(caracter.upper()) in game.memoria:
+        if WordParser.normalizar(caracter.lower()) in game.memoria:
             print('\nLetra já tentada, tente novamente...\n')
+            game.mostrar_jogo()
             continue
 
         game.fazer_jogada(caracter=caracter)
